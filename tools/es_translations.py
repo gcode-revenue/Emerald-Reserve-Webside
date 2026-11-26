@@ -365,6 +365,9 @@ SCRIPT = [
     ("priceCard('Finished',", "priceCard('Terminada',"),
     ('<button id="lp">‹ Lot ${', '<button id="lp">‹ Lote ${'),
     ('<button id="ln">Lot ${', '<button id="ln">Lote ${'),
+    ('tour:"lake-house-10.html"', 'tour:"../lake-house-10.html"'),
+    ('<span class="t3d-k">3D walkthrough</span>', '<span class="t3d-k">Recorrido 3D</span>'),
+    ('<span class="t3d-t">Walk through this home</span>', '<span class="t3d-t">Recorra esta casa</span>'),
 ]
 
 ATTRS.update({
