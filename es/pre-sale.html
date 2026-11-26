@@ -125,7 +125,7 @@ const LOTS = {
   6:{area_m2:3722.536,cuerdas:0.9471,dock:true,price_asis:950000,price_done:1750000,photos:["../images/presale/lot6-1.jpg"]},
   7:{area_m2:3524.3721,cuerdas:0.8967,dock:true,price_asis:1250000,price_done:1750000,photos:["../images/presale/lot7-1.jpg"]},
   8:{area_m2:3607.8052,cuerdas:0.9179,dock:false,price_asis:850000,price_done:1650000,photos:["../images/presale/lot8-1.jpg"]},
-  9:{area_m2:3499.8041,cuerdas:0.8904,dock:true,optioned:true,price_asis:null,price_done:2150000,photos:["../images/presale/lot9-2.jpg"]},
+  9:{area_m2:3499.8041,cuerdas:0.8904,dock:true,optioned:true,price_asis:null,price_done:2150000,photos:["../images/presale/lot9-2.jpg"],tour:"../lake-house-10.html",tourImg:"../images/presale/lot10-tour.jpg",tourTxt:"Recorra la casa modelo"},
   10:{area_m2:2991.9918,cuerdas:0.7612,dock:true,optioned:true,price_asis:null,price_done:2500000,photos:["../images/presale/lot10-1.jpg"],tour:"../lake-house-10.html",tourImg:"../images/presale/lot10-tour.jpg"}
 };
 
@@ -206,7 +206,7 @@ function render(){
     <div class="row"><span class="k">Cuerdas</span><span class="v">${fmt(L.cuerdas,4)}</span></div>
     <div class="row"><span class="k">Muelle</span><span class="v">${L.dock?'<span class="yes">⚓ Sí</span>':'No'}</span></div>
   </div>
-  ${L.tour?`<a class="tour3d" href="${L.tour}"><img src="${L.tourImg}" alt="" loading="lazy" width="1280" height="720"><span class="t3d-play" aria-hidden="true">▶</span><span class="t3d-txt"><span class="t3d-k">Recorrido 3D</span><span class="t3d-t">Recorra esta casa</span></span></a>`:''}
+  ${L.tour?`<a class="tour3d" href="${L.tour}"><img src="${L.tourImg}" alt="" loading="lazy" width="1280" height="720"><span class="t3d-play" aria-hidden="true">▶</span><span class="t3d-txt"><span class="t3d-k">Recorrido 3D</span><span class="t3d-t">${L.tourTxt||'Recorra esta casa'}</span></span></a>`:''}
   ${L.optioned
     ? `<div class="prices one"><div class="pc done"><div class="pl">Terminada</div><div class="pp">${usd(L.price_done)}</div><span class="opt-tag">Bajo opción</span><div class="opt-na">Ya no está disponible</div></div></div>`
     : `<div class="prices">${priceCard('Tal como está',L.price_asis,'asis')}${priceCard('Terminada',L.price_done,'done')}</div>`}
