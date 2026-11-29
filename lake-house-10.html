@@ -254,8 +254,8 @@ const TX={
    g.strokeStyle='rgba(150,150,150,.5)';g.lineWidth=1.5;for(let i=0;i<=2;i++){g.beginPath();g.moveTo(i*s/2,0);g.lineTo(i*s/2,s);g.stroke();g.beginPath();g.moveTo(0,i*s/2);g.lineTo(s,i*s/2);g.stroke();}}),
  conc:canvasTex(512,(g,s)=>{g.fillStyle='#9a958d';g.fillRect(0,0,s,s);speckle(g,s,9000,.08,3);for(let k=0;k<30;k++){const v=rr()<.5?70:200;g.fillStyle=`rgba(${v},${v},${v},.04)`;g.beginPath();g.arc(rr()*s,rr()*s,20+rr()*80,0,7);g.fill();}g.fillStyle='rgba(50,50,50,.5)';g.fillRect(0,s-2,s,2);g.fillRect(s-2,0,2,s);}),
  paver:canvasTex(1024,(g,s)=>{g.fillStyle='#8c7a61';g.fillRect(0,0,s,s);const rows=8,h=s/rows;for(let r=0;r<rows;r++){let x=-(r%2)*h*.75;while(x<s){const w=h*1.5;g.fillStyle=`hsl(${33+rr()*7},${26+rr()*10}%,${66+rr()*10}%)`;g.fillRect(x+2,r*h+2,w-4,h-4);x+=w;}}speckle(g,s,7000,.06,2);}),
- plaster:canvasTex(512,(g,s)=>{g.fillStyle='#f3f1ed';g.fillRect(0,0,s,s);speckle(g,s,9000,.018,2);for(let k=0;k<60;k++){g.fillStyle=`rgba(${rr()<.5?170:255},${rr()<.5?160:250},${rr()<.5?140:240},.018)`;g.beginPath();g.arc(rr()*s,rr()*s,20+rr()*60,0,7);g.fill();}}),
- stucco:canvasTex(512,(g,s)=>{g.fillStyle='#ead8b6';g.fillRect(0,0,s,s);speckle(g,s,26000,.09,2.5);for(let k=0;k<80;k++){g.fillStyle=`rgba(${rr()<.5?160:255},${rr()<.5?130:240},${rr()<.5?90:210},.05)`;g.beginPath();g.arc(rr()*s,rr()*s,10+rr()*50,0,7);g.fill();}}),
+ plaster:canvasTex(512,(g,s)=>{g.fillStyle='#f3f1ed';g.fillRect(0,0,s,s);speckle(g,s,9000,.018,2);for(let k=0;k<60;k++){g.fillStyle=rr()<.5?'rgba(170,160,140,.018)':'rgba(255,250,240,.018)';g.beginPath();g.arc(rr()*s,rr()*s,20+rr()*60,0,7);g.fill();}}),
+ stucco:canvasTex(512,(g,s)=>{g.fillStyle='#ead8b6';g.fillRect(0,0,s,s);speckle(g,s,26000,.09,2.5);for(let k=0;k<80;k++){g.fillStyle=rr()<.5?'rgba(160,130,90,.05)':'rgba(255,240,210,.05)';g.beginPath();g.arc(rr()*s,rr()*s,10+rr()*50,0,7);g.fill();}}),
  roof:canvasTex(512,(g,s)=>{g.fillStyle='#24120c';g.fillRect(0,0,s,s);const n=8,t=s/n;for(let r=0;r<n;r++)for(let c=0;c<n;c++){const hu=13+rr()*9,sa=42+rr()*14,l=24+rr()*13,x=c*t,y=r*t;
      const gr=g.createLinearGradient(x,0,x+t,0);gr.addColorStop(0,`hsl(${hu},${sa}%,${l-15}%)`);gr.addColorStop(.3,`hsl(${hu},${sa}%,${l+2}%)`);gr.addColorStop(.52,`hsl(${hu},${sa+4}%,${l+12}%)`);gr.addColorStop(.8,`hsl(${hu},${sa}%,${l-4}%)`);gr.addColorStop(1,`hsl(${hu},${sa}%,${l-18}%)`);
      g.fillStyle=gr;g.fillRect(x+1,y,t-2,t);const sh=g.createLinearGradient(0,y,0,y+t);sh.addColorStop(0,'rgba(255,220,180,.10)');sh.addColorStop(.75,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=sh;g.fillRect(x,y,t,t);}
@@ -1386,13 +1386,13 @@ const DEPTH='uniform sampler2D tDepth;uniform float near,far;float viewZ(vec2 uv
 const mAO=SM(`varying vec2 vUv;${DEPTH}uniform float tanHalf,aspect,radius,power;uniform vec2 px;
   vec3 posAt(vec2 uv){float z=viewZ(uv);return vec3((uv*2.-1.)*vec2(aspect*tanHalf,tanHalf)*-z,z);}
   void main(){vec3 p=posAt(vUv);if(-p.z>260.){gl_FragColor=vec4(1.);return;}
-   vec3 r=posAt(vUv+vec2(px.x,0.))-p,l=p-posAt(vUv-vec2(px.x,0.)),u=posAt(vUv+vec2(0.,px.y))-p,d0=p-posAt(vUv-vec2(0.,px.y));
+   vec3 r=posAt(vUv+vec2(px.x*2.,0.))-p,l=p-posAt(vUv-vec2(px.x*2.,0.)),u=posAt(vUv+vec2(0.,px.y*2.))-p,d0=p-posAt(vUv-vec2(0.,px.y*2.));
    vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(d0.z)?u:d0));
    float rnd=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
-   float rpx=min(.11,radius/(-p.z)/tanHalf*.5),occ=0.,bias=.035+.006*(-p.z);
+   float rpx=min(.11,radius/(-p.z)/tanHalf*.5),occ=0.,R2=radius*radius*1.5;
    for(int i=0;i<12;i++){float fi=float(i)+.5,rr=sqrt(fi/12.)*rpx,a=fi*2.399963+rnd*6.2831;vec3 q=posAt(vUv+vec2(cos(a)/aspect,sin(a))*rr);vec3 d=q-p;float d2=dot(d,d);
-     occ+=max(0.,dot(d,n)-bias)/(d2+.08)*step(d2,radius*radius*1.5);}
-   gl_FragColor=vec4(vec3(clamp(1.-occ*power/12.,0.,1.)),1.);}`,{tDepth:{value:null},near:{value:.25},far:{value:5000},tanHalf:{value:1},aspect:{value:1},radius:{value:2.2},power:{value:2.6},px:{value:new THREE.Vector2()}});
+     occ+=max(0.,dot(d,n)/sqrt(d2+1e-5)-.22)*max(0.,1.-d2/R2);}
+   gl_FragColor=vec4(vec3(clamp(1.-occ*power/12.,0.,1.)),1.);}`,{tDepth:{value:null},near:{value:.25},far:{value:5000},tanHalf:{value:1},aspect:{value:1},radius:{value:2.2},power:{value:1.9},px:{value:new THREE.Vector2()}});
 const mBlur=SM(`varying vec2 vUv;${DEPTH}uniform sampler2D tex;uniform vec2 dir;
   void main(){float z0=viewZ(vUv),s=0.,w=0.;for(int i=-4;i<=4;i++){vec2 uv=vUv+dir*float(i);float z=viewZ(uv),k=exp(-abs(z-z0)*1.6/(1.+abs(z0)*.04))*exp(-float(i*i)*.09);s+=texture2D(tex,uv).r*k;w+=k;}gl_FragColor=vec4(vec3(s/max(w,1e-4)),1.);}`,{tDepth:{value:null},near:{value:.25},far:{value:5000},tex:{value:null},dir:{value:new THREE.Vector2()}});
 const mPre=SM(`varying vec2 vUv;uniform sampler2D tex;uniform float thr,exposure;void main(){vec3 c=min(texture2D(tex,vUv).rgb*exposure,vec3(9.));float b=max(c.r,max(c.g,c.b)),k=.5,s=clamp(b-thr+k,0.,2.*k);s=s*s/(4.*k);gl_FragColor=vec4(c*max(s,b-thr)/max(b,1e-4),1.);}`,{tex:{value:null},thr:{value:1.1},exposure:{value:1}});
